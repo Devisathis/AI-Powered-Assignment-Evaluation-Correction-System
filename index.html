@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Powered Assignment Evaluation & Correction System</title>
+    <meta name="description"
+        content="An AI-powered tool for teachers and students to evaluate, correct, and score academic assignments with detailed feedback.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="background-effects">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+        <div class="glow-orb orb-3"></div>
+    </div>
+
+    <div class="app-container">
+        <header class="app-header">
+            <div class="logo-container">
+                <i class="fa-solid fa-graduation-cap logo-icon"></i>
+                <h1 class="logo-text">Eval<span>AI</span></h1>
+            </div>
+            <p class="subtitle">AI-Powered Assignment Evaluation & Correction System</p>
+        </header>
+
+        <main class="main-content">
+            <!-- Left Panel: Input -->
+            <section class="input-panel glass-panel">
+                <div class="panel-header">
+                    <h2><i class="fa-solid fa-pen-to-square"></i> Student Submission</h2>
+                </div>
+
+                <div class="form-group file-upload-group">
+                    <label for="file-input">Student's Document (PDF, Word, Image, TXT)</label>
+                    <div class="file-drop-area" id="file-drop-area">
+                        <i class="fa-solid fa-cloud-arrow-up file-icon"></i>
+                        <span class="file-text" id="file-name-text">Drag & drop a file here or click to browse</span>
+                        <input type="file" id="file-input" accept=".pdf,.txt,.doc,.docx,image/*" class="file-input-hidden">
+                    </div>
+                </div>
+
+                <button id="evaluate-btn" class="primary-btn pulse-glow">
+                    <span id="btn-text">Evaluate Assignment <i class="fa-solid fa-wand-magic-sparkles"></i></span>
+                    <div class="loader" id="btn-loader"></div>
+                </button>
+            </section>
+
+            <!-- Right Panel: Results -->
+            <section class="results-panel glass-panel">
+                <div class="panel-header">
+                    <h2><i class="fa-solid fa-chart-pie"></i> Evaluation Report</h2>
+                    <span class="status-badge" id="eval-status">Waiting for input...</span>
+                </div>
+
+                <div id="results-content" class="results-content">
+                    <div class="placeholder-content">
+                        <i class="fa-solid fa-file-signature empty-icon"></i>
+                        <p>Submit an assignment to see the detailed AI evaluation, score, and constructive feedback.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="app-footer">
+            <p>AI Bot – Assignment Checking & Correction AI &nbsp;|&nbsp; For Teachers & Students</p>
+        </footer>
+    </div>
+
+    <!-- Result Template -->
+    <template id="result-template">
+        <div class="evaluation-report fade-in">
+
+            <!-- Score Card -->
+            <div class="score-card">
+                <div class="total-score-ring">
+                    <svg viewBox="0 0 36 36" class="circular-chart">
+                        <path class="circle-bg"
+                            d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                        <path class="circle" id="total-score-circle" stroke-dasharray="0, 100"
+                            d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                        <text x="18" y="20.35" class="percentage" id="total-score-text">0/40</text>
+                    </svg>
+                    <span>Total Score</span>
+                </div>
+                <div class="breakdown-scores">
+                    <div class="score-item">
+                        <span class="score-label">Content</span>
+                        <div class="score-bar-bg">
+                            <div class="score-bar-fill" id="content-bar" style="width:0%"></div>
+                        </div>
+                        <span class="score-value" id="content-val">0/10</span>
+                    </div>
+                    <div class="score-item">
+                        <span class="score-label">Grammar</span>
+                        <div class="score-bar-bg">
+                            <div class="score-bar-fill" id="grammar-bar" style="width:0%"></div>
+                        </div>
+                        <span class="score-value" id="grammar-val">0/10</span>
+                    </div>
+                    <div class="score-item">
+                        <span class="score-label">Clarity</span>
+                        <div class="score-bar-bg">
+                            <div class="score-bar-fill" id="clarity-bar" style="width:0%"></div>
+                        </div>
+                        <span class="score-value" id="clarity-val">0/10</span>
+                    </div>
+                    <div class="score-item">
+                        <span class="score-label">Relevance</span>
+                        <div class="score-bar-bg">
+                            <div class="score-bar-fill" id="relevance-bar" style="width:0%"></div>
+                        </div>
+                        <span class="score-value" id="relevance-val">0/10</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Errors Found -->
+            <div class="report-section errors-section">
+                <h3><i class="fa-solid fa-triangle-exclamation text-warning"></i> Errors Found</h3>
+                <ul id="errors-list" class="error-list"></ul>
+            </div>
+
+            <!-- Corrected Answer -->
+            <div class="report-section corrected-section">
+                <h3><i class="fa-solid fa-check-double text-success"></i> Corrected Answer</h3>
+                <p id="corrected-text" class="corrected-text"></p>
+            </div>
+
+            <!-- Teacher Feedback -->
+            <div class="report-section feedback-section">
+                <h3><i class="fa-solid fa-comment-dots text-primary"></i> Teacher Feedback</h3>
+                <div class="feedback-grid">
+                    <div class="feedback-card strengths">
+                        <h4>✅ Strengths</h4>
+                        <ul id="strengths-list"></ul>
+                    </div>
+                    <div class="feedback-card mistakes">
+                        <h4>⚠️ Mistakes</h4>
+                        <ul id="mistakes-list"></ul>
+                    </div>
+                </div>
+                <div class="suggestions-card">
+                    <h4>💡 Suggestions for Improvement</h4>
+                    <p id="suggestions-text"></p>
+                </div>
+            </div>
+
+        </div>
+    </template>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
